@@ -20,7 +20,7 @@
         }
 
         h2 {
-            color: #ac6752;
+            color: #ddcac4;
             text-decoration: underline;
         }
 
@@ -33,10 +33,20 @@
             max-width: 300px;
         }
 
+        /* 5. Ngasih jarak dan efek buat daftar menu */
         li {
             margin-bottom: 12px;
             font-weight: bold;
-            color: #fac339;
+            padding: 8px; /* Dikasih ruang di dalam tiap teks kopi */
+            border-radius: 5px; /* Ujungnya tumpul */
+            transition: background-color 0.3s ease; /* Bikin transisi mulus */
+        }
+
+        /* Efek nyala pas menu disentuh kursor */
+        li:hover {
+            background-color: #d84315; /* Background teksnya berubah jadi oranye */
+            color: white; /* Tulisan kopinya jadi putih */
+            cursor: pointer; /* Kursor mouse berubah jadi ikon tangan (kayak mau ngeklik) */
         }
 
         img {
@@ -66,6 +76,23 @@
             box-shadow: 0px 5px 15px rgba(0,0,0,0.5); /* Muncul bayangan biar seolah ngambang */
             transform: scale(1.1); /* Tombolnya membesar 10% */
         }
+
+        /* --- JURUS RESPONSIVE KHUSUS LAYAR HP --- */
+        /* Artinya: Jika lebar layar maksimal 600px (ukuran HP pada umumnya), maka pakai aturan ini: */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px; /* Judulnya dikecilin dikit biar ga kepotong di layar HP */
+            }
+            
+            ul {
+                max-width: 90%; /* Kotak menunya ga kaku lagi, tapi ngikutin 90% lebar layar HP */
+                padding: 15px; /* Jarak dalamnya dikurangin dikit biar lega */
+            }
+            
+            img {
+                max-width: 90%; /* Gambar kopinya juga nyesuain layar HP */
+            }
+        }
     </style>
 </head>
 <body>
@@ -83,5 +110,74 @@
     </ul>
 
     <p>Kalo mau pesan Kopinya silakan <a href="https://wa.me/6288289582153">klik di sini</a></p>
+
+   <!-- === 1. TARGET & TOMBOL (HTML) === -->
+    <h3 id="status-kopi">Stok V60 Hari Ini: MASIH ADA 10 CUP!</h3>
+    
+    <button onclick="jurusSoldOut()" style="padding: 10px; margin-bottom: 10px; cursor: pointer;">
+        Beli V60 Sekarang
+    </button>
+    <br><br> <!-- br buat ngasih jarak baris ke bawah -->
+    
+    <button onclick="kasihPromo()" style="padding: 10px 20px; margin-bottom: 20px; cursor: pointer; border-radius: 5px; background-color: #5d4037; color: white; border: none; font-weight: bold;">
+        Cek Promo Hari Ini
+    </button>
+
+    <!-- Bikin garis pembatas biar rapi -->
+    <hr style="margin: 20px auto; width: 50%; border: 1px solid white;">
+
+    <!-- Kolom input dan tombol klaim -->
+    <h4>Punya Kode Promo?</h4>
+    <input type="text" id="input-kode" placeholder="Ketik SENJA..." style="padding: 8px;">
+    <button onclick="cekPromo()" style="padding: 8px; cursor: pointer;">Klaim</button>
+    
+    <!-- Tempat buat nampilin pesan berhasil/gagal -->
+    <p id="hasil-promo" style="font-weight: bold;"></p>
+
+    <!-- === 2. OTAK JAVASCRIPT === -->
+    <script>
+        // Jurus 1: Pop-up promo yang tadi
+        function kasihPromo() {
+            alert("Selamat! Lu dapet promo Buy 1 Get 1 V60 khusus hari ini!");
+        }
+
+        // Jurus 2: Domain Expansion (Ubah teks secara instan)
+       function jurusSoldOut() {
+        let status = document.getElementById("status-kopi");
+        if (status.innerHTML == "WADUH, V60 LANGSUNG SOLD OUT!") {
+            status.innerHTML = "Stok V60 Hari Ini: MASIH ADA 10 CUP!";
+            status.style.color = "black";
+
+         } else {
+            status.innerHTML = "WADUH, V60 LANGSUNG SOLD OUT!";
+            status.style.color = "red";
+            }
+       }
+
+       function cekPromo() {
+            // 1. Kita ambil APA YANG DIKETIK sama pelanggan
+            // Perhatiin ujungnya pakai .value (bukan .innerHTML), karena ini kolom isian
+            let ketikan = document.getElementById("input-kode").value;
+            
+            // 2. Kita siapin wadah buat nampilin pesannya
+            let pesan = document.getElementById("hasil-promo");
+
+            // 3. Mulai mikir pakai If/Else
+            if (ketikan == "SENJA") {
+                // JIKA ketikannya BENAR
+                pesan.innerHTML = "Wuih Mantap! Lu dapet diskon 20%.";
+                pesan.style.color = "green"; // Kasih warna hijau
+
+            } else if (ketikan == "AGUNG") {
+                pesan.innerHTML = "Ampun bang owner! Pesanan lu GRATIS 100%!"
+                pesan.style.color = "blue"; // Kasih warna biru
+                
+            } else {
+                // JIKA ketikannya SALAH / NGASAL
+                pesan.innerHTML = "Yah, Kodenya salah atau udah expired bro.";
+                pesan.style.color = "red"; // Kasih warna merah
+            }
+        }
+    </script>
 </body>
 </html>
